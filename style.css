@@ -1,0 +1,104 @@
+/* Game Center landing page */
+:root {
+  --primary: #ff6f61;
+  --primary-dark: #e65a51;
+  --bg-light: #f9fafb;
+  --bg-dark: #1e1e1e;
+  --text-light: #222;
+  --text-dark: #f0f0f0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark { background: var(--bg-dark); color: var(--text-dark); }
+
+/* Header */
+.site-header {
+  background: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+body.dark .site-header { background: #2c2c2c; }
+
+.site-header h1 { margin: 0; font-size: 1.8rem; }
+.site-header nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+}
+body.dark .site-header nav a { color: var(--text-dark); }
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 4rem 1rem;
+  background: linear-gradient(135deg, var(--primary), #ffae42);
+  color: #fff;
+}
+.hero h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.hero p { font-size: 1.2rem; margin-bottom: 1.5rem; }
+.cta {
+  display: inline-block;
+  background: #fff;
+  color: var(--primary);
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.cta:hover { background: var(--primary-dark); color: #fff; }
+
+/* Games grid */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+.game-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+body.dark .game-card { background: #2c2c2c; }
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+.game-card img { width: 100%; height: auto; display: block; }
+.game-card h3 { margin: 0.5rem; text-align: center; font-size: 1.1rem; }
+
+footer {
+  margin-top: auto;
+  background: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #eaeaea;
+}
+body.dark footer { background: #2c2c2c; border-top-color: #444; }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; align-items: flex-start; }
+  .site-header nav { margin-top: 0.5rem; }
+  .hero h2 { font-size: 2rem; }
+}
